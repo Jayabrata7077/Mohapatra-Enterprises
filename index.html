@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mohapatra Enterprises</title>
+  <style>
+    :root{
+      --brand-red:#E53935;
+      --brand-black:#000;
+      --brand-gray:#333;
+      --card-bg:#fff;
+      --muted:#666;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background:#f6f6f6;
+      color:var(--brand-gray);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* NAV */
+    .navbar{
+      background:var(--brand-black);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 20px;
+      gap:12px;
+      position:sticky;
+      top:0;
+      z-index:50;
+    }
+    .navbar .left{display:flex;align-items:center;gap:14px}
+    .logo img{height:52px; width:auto; display:block}
+    .nav-links{display:flex;gap:14px;align-items:center}
+    .nav-links a{color:#fff;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:6px}
+    .nav-links a:hover{background:rgba(255,255,255,0.06)}
+
+    /* HERO */
+    .hero{
+      background:linear-gradient(180deg,#333 0%, #222 100%);
+      color:#fff;
+      text-align:center;
+      padding:56px 18px;
+    }
+    .hero h1{margin:0;font-size:2.2rem;color:var(--brand-red);letter-spacing:0.4px}
+    .hero p{margin:10px 0 0;color:#ddd}
+    .hero .cta{display:inline-block;margin-top:18px;background:var(--brand-red);color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
+
+    /* TABS */
+    .tabs{
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      padding:14px;
+      background:#fff;
+      flex-wrap:wrap;
+      border-bottom:1px solid #eee;
+    }
+    .tabs button{
+      background:#fff;border:1px solid #ddd;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:700;color:var(--brand-gray);
+    }
+    .tabs button.active{background:var(--brand-black);color:#fff;border-color:var(--brand-black)}
+
+    /* CONTENT WRAPPER */
+    .container{max-width:var(--max-width);margin:22px auto;padding:0 16px}
+
+    .tab-content{
+      background:var(--card-bg);
+      border-radius:10px;
+      padding:20px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.06);
+      display:none;
+    }
+    .tab-content.active{display:block}
+    .tab-content h2{color:var(--brand-red);margin-top:0}
+    .muted{color:var(--muted)}
+
+    /* SERVICES LIST */
+    .services-list{display:flex;flex-direction:column;gap:8px}
+    .service-item{
+      background:#fafafa;border-left:4px solid var(--brand-red);padding:12px;border-radius:6px;cursor:pointer;
+    }
+    .service-item:hover{background:#fff}
+    .service-details{display:none;margin-top:10px;padding:12px;border-radius:6px;background:#fff;border:1px solid #eee}
+    .service-details.open{display:block}
+
+    /* LEADERS */
+    .leaders{display:flex;gap:16px;flex-wrap:wrap}
+    .leader-card{flex:1 1 220px;background:#fff;border-radius:8px;padding:14px;box-shadow:0 6px 14px rgba(0,0,0,0.04)}
+    .leader-card h3{margin:0 0 6px}
+    .leader-card p{margin:0;color:var(--muted)}
+
+    /* CAREERS */
+    .careers-list{display:flex;flex-direction:column;gap:12px}
+
+    /* CONTACT */
+    #contact form{display:flex;flex-direction:column;gap:10px}
+    #contact input,#contact textarea{
+      padding:12px;border:1px solid #ddd;border-radius:6px;font-size:0.95rem;
+    }
+    #contact button{background:var(--brand-black);color:#fff;padding:12px;border-radius:8px;border:0;font-weight:700;cursor:pointer}
+
+    /* PORTFOLIO / PARTNERS */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .card{background:#fff;padding:12px;border-radius:8px;box-shadow:0 6px 14px rgba(0,0,0,0.04);text-align:center}
+    .card img{max-width:100%;height:120px;object-fit:contain;border-radius:6px;background:#fff;padding:6px}
+
+    /* FOOTER */
+    footer{background:var(--brand-black);color:#fff;padding:18px;text-align:center;margin-top:28px}
+
+    /* RESPONSIVE */
+    @media (max-width:720px){
+      .hero h1{font-size:1.6rem}
+      .navbar{padding:12px}
+      .logo img{height:44px}
+      .leader-card{flex:1 1 100%}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="navbar" role="banner">
+    <div class="left">
+      <div class="logo" aria-hidden="true">
+        <!-- Use your local logo path here -->
+        <img src="C:/Users/91707/Desktop/Construction SIte/WhatsApp Image 2026-06-22 at 12.16.51 PM.jpeg" alt="Mohapatra Enterprises logo">
+      </div>
+      <div style="color:#fff;font-weight:700;margin-left:6px">Mohapatra Enterprises</div>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#" id="homeLink">Home</a>
+      <a href="#" id="servicesLink">Services</a>
+      <a href="#" id="careersLink">Careers</a>
+      <a href="#" id="leadersLink">Our Leaders</a>
+      <a href="#contact" id="contactLink">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" role="region" aria-label="Hero">
+    <div class="container">
+      <h1>Mohapatra Enterprises</h1>
+      <p class="muted">Civil Consultancy | Bhubaneswar, Odisha</p>
+      <a href="#contact" class="cta" id="contactBtn">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <div class="tabs" role="tablist" aria-label="Main tabs">
+    <button class="active" data-tab="home" role="tab" aria-selected="true">Home</button>
+    <button data-tab="services" role="tab">Services</button>
+    <button data-tab="careers" role="tab">Careers</button>
+    <button data-tab="leaders" role="tab">Our Leaders</button>
+    <button data-tab="contact" role="tab">Contact</button>
+  </div>
+
+  <!-- CONTENT -->
+  <main class="container" role="main">
+    <!-- HOME -->
+    <section id="home" class="tab-content active" aria-labelledby="home">
+      <h2>Welcome to Mohapatra Enterprises</h2>
+      <p>We deliver excellence in civil consultancy, combining innovation with trusted expertise. Below are a few stories and highlights from our work.</p>
+
+      <article style="margin-top:12px">
+        <h3 style="margin:0 0 6px">Story 1 — Drone surveys that cut timelines</h3>
+        <p class="muted">Using drone mapping and LiDAR we reduced site survey time by up to 70% on several projects, enabling faster design and procurement.</p>
+      </article>
+
+      <article style="margin-top:12px">
+        <h3 style="margin:0 0 6px">Story 2 — Material testing for long-term safety</h3>
+        <p class="muted">Our in-house laboratory and NDT capabilities ensure materials meet specifications and help avoid costly rework during construction.</p>
+      </article>
+
+      <article style="margin-top:12px">
+        <h3 style="margin:0 0 6px">Story 3 — Partnering for sustainable growth</h3>
+        <p class="muted">We collaborate with industry leaders and public agencies to deliver infrastructure that balances performance and environmental responsibility.</p>
+      </article>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="tab-content" aria-labelledby="services">
+      <h2>Our Services</h2>
+
+      <div class="services-list" id="servicesList">
+        <!-- Survey & Drones -->
+        <div class="service-item" data-target="surveyDetails">Survey & Drone Mapping</div>
+        <div id="surveyDetails" class="service-details">
+          <strong>SURVEY & DRONES :</strong>
+          <ul>
+            <li>TOPOGRAPHICAL SURVEY USING TOTAL STATION / AUTO LEVEL</li>
+            <li>DGPS SURVEY & GPS SURVEY HYDROGRAPHIC / BATHYMETRY SURVEY</li>
+            <li>CONTOUR SURVEY, ALIGNMENT SURVEY, WALKOVER SURVEY</li>
+            <li>TRAFFIC SURVEY</li>
+            <li>DRONE SURVEY LIDAR SURVEY</li>
+            <li>LAND / AREA SURVEY, ROAD SURVEY, PIPELINE SURVEY</li>
+            <li>AUTOCAD DRAWING PREPARATION, LONGITUDINAL SECTION (LS), CROSS-SECTION (CS), PLAN, VOLUME CALCULATION</li>
+          </ul>
+        </div>
+
+        <!-- Oil, Gas & Rare Earth -->
+        <div class="service-item" data-target="oilgasDetails">Oil, Gas & Rare Earth</div>
+        <div id="oilgasDetails" class="service-details">
+          <strong>OIL, GAS & RARE EARTH :</strong>
+          <ul>
+            <li>COUPON INSTALLATION: Skilled in placing and connecting corrosion coupons to measure real-time protection and current density.</li>
+            <li>SRT TESTING: Experienced in conducting step rise tests to audit the efficiency and performance of transformer-rectifier (TR) units.</li>
+            <li>TLP INSTALLATION: Expert in installing test lead points for efficient monitoring of pipeline cathodic protection.</li>
+            <li>AUGER DRILLING: 50 boreholes, 6-inch diameter (150mm), depth up to 5m per borehole along with collection of soil samples at 1.00m interval.</li>
+          </ul>
+        </div>
+
+        <!-- Material Testing Lab -->
+        <div class="service-item" data-target="labDetails">Material Testing Laboratory</div>
+        <div id="labDetails" class="service-details">
+          <strong>MATERIAL TESTING LABORATORY :</strong>
+          <ul>
+            <li>CONCRETE TEST (DESIGN MIX, CUBE & CORE COMPRESSIVE STRENGTH, BEAM FLEXURAL, PERMEABILITY TEST)</li>
+            <li>CEMENT TEST (SOUNDNESS, FINENESS, CONSISTENCY, SETTING TIME, SPECIFIC GRAVITY & COMPRESSIVE STRENGTH TEST)</li>
+            <li>STEEL TEST (DIMENSION, TENSILE STRENGTH, YIELD STRESS, % ELONGATION, 0.2% PROOF STRESS, BEND REBEND, YOUNG’S MODULUS, HARDNESS, TRANSVERSE, PULLOUT TEST)</li>
+            <li>BRICK TEST (DIMENSION, WATER ABSORPTION, COMPRESSIVE STRENGTH, EFFLORESCENCE)</li>
+            <li>SAND TEST (GRAIN SIZE, SILT CONTENT, BULKAGE, FINENESS, SPECIFIC GRAVITY, MOISTURE CONTENT, SILICA CONTENT, ORGANIC IMPURITIES)</li>
+            <li>AGGREGATE TEST (SIEVE ANALYSIS, IMPACT VALUE, ABRASION VALUE, SPECIFIC GRAVITY, WATER ABSORPTION, BULK DENSITY, DELETERIOUS MATERIAL, FLAKINESS, ELONGATION INDEX, CRUSHING VALUE, ALKALI REACTIVITY, STONE POLISHING VALUE, PETROGRAPHY TEST)</li>
+            <li>TILE TEST (DIMENSION, ABRASION VALUE, CRAZING TEST, WATER ABSORPTION, FLEXURAL TEST)</li>
+            <li>WOOD TEST (DIMENSION, MOISTURE CONTENT, DENSITY)</li>
+            <li>WATER TEST (PH, TURBIDITY, CONDUCTIVITY, TSS, TDS, BOD, COD, CATIONS, ANIONS)</li>
+          </ul>
+        </div>
+
+        <!-- NDT -->
+        <div class="service-item" data-target="ndtDetails">Non-Destructive Testing</div>
+        <div id="ndtDetails" class="service-details">
+          <strong>NON-DESTRUCTIVE TEST :</strong>
+          <ul>
+            <li>REBOUND HAMMER TEST</li>
+            <li>ULTRASONIC PULSE VELOCITY (UPV) TEST</li>
+            <li>COVER METER TEST / REBAR LOCATOR</li>
+            <li>HALF CELL POTENTIAL DIFFERENCE TEST & CARBONATION TEST</li>
+            <li>DEFLECTION MEASUREMENT DATA (LOAD TEST)</li>
+            <li>CRACK WIDTH MEASUREMENT TEST IN RCC</li>
+            <li>PILE INTEGRITY TEST (PIT) & PILE DYNAMIC TEST</li>
+            <li>CORROSION ANALYZER TEST</li>
+          </ul>
+        </div>
+
+        <!-- Design -->
+        <div class="service-item" data-target="designDetails">Design Engineering Consultancy</div>
+        <div id="designDetails" class="service-details">
+          <strong>DESIGN ENGINEERING CONSULTANCY :</strong>
+          <ul>
+            <li>PRELIMINARY PLANNING AND SITE DEVELOPMENT STUDIES, SURVEY, SOIL INVESTIGATION</li>
+            <li>FEASIBILITY REPORTS / DETAILED PROJECT REPORTS, ESTIMATES</li>
+            <li>DESIGN CALCULATIONS, DRAWINGS AND BID ANALYSIS</li>
+            <li>CONCEPT DESIGN, ARCHITECTURAL DESIGN, STRUCTURAL DETAIL ENGINEERING, LANDSCAPING, TOWN PLANNING</li>
+            <li>PROCUREMENT SUPPORT SERVICES, ENQUIRY SPECIFICATION, REVIEW & EVALUATION, RECOMMENDATION FOR SELECTION OF CONTRACTORS</li>
+            <li>DESIGN AND DETAIL ENGINEERING, STRUCTURAL STABILITY & CERTIFICATIONS, TENDERING, ESTIMATION AND BOQ, CONSTRUCTION DRAWING, HVAC, FIRE FIGHTING</li>
+            <li>WATER QUALITY ANALYSIS, AIR QUALITY MONITORING AND ANALYSIS, CHEMICAL ANALYSIS OF METALS & NON-METALS</li>
+          </ul>
+        </div>
+
+        <!-- PMC -->
+        <div class="service-item" data-target="pmcDetails">Project Management Consultancy</div>
+        <div id="pmcDetails" class="service-details">
+          <strong>PROJECT MANAGEMENT CONSULTANCY :</strong>
+          <ul>
+            <li>CONSTRUCTION SUPERVISION FOR RESIDENTIAL, COMMERCIAL, INDUSTRIAL, TOWNSHIPS, HIGH RISE, BRIDGES, ROADS, RAILWAY PROJECTS</li>
+            <li>QUALITY SUPERVISION, DRAWING REVIEW AND RA BILL CHECKING</li>
+            <li>HSE CHECKING AND CERTIFICATION</li>
+            <li>PROJECT PLANNING & BAR CHART PREPARATION</li>
+            <li>DAILY / WEEKLY / MONTHLY PROGRESS REPORTS, REVIEW MEETINGS & PRESENTATIONS</li>
+            <li>CONTRACT ADMINISTRATION, BUDGETARY & COST CONTROL, STAGE-WISE INSPECTION</li>
+            <li>PROCUREMENT ASSISTANCE, COMMISSIONING SUPPORT, O&M MANUAL PREPARATION, AS-BUILT DOCUMENTATION</li>
+          </ul>
+        </div>
+
+        <!-- Clearances -->
+        <div class="service-item" data-target="clearancesDetails">Clearances</div>
+        <div id="clearancesDetails" class="service-details">
+          <strong>CLEARANCES :</strong>
+          <ul>
+            <li>FOREST CLEARANCES (STAGE-I & STAGE-II)</li>
+            <li>ENVIRONMENT CLEARANCES</li>
+            <li>AIR AND WATER QUALITY MONITORING CLEARANCES</li>
+          </ul>
+        </div>
+
+        <!-- Portfolio -->
+        <div class="service-item" data-target="portfolioDetails">Project Portfolio</div>
+        <div id="portfolioDetails" class="service-details">
+          <strong>PROJECT PORTFOLIO :</strong>
+          <ul>
+            <li>HIGH-RISE APARTMENTS — image: C:\Users\91707\Desktop\Construction SIte\Picture1.png</li>
+            <li>INFRASTRUCTURE & BRIDGES — image: C:\Users\91707\Desktop\Construction SIte\Picture2.png</li>
+            <li>INDUSTRIAL & COMMERCIAL — image: C:\Users\91707\Desktop\Construction SIte\Picture3.png</li>
+          </ul>
+          <div class="grid" style="margin-top:10px">
+            <div class="card"><img src="C:/Users/91707/Desktop/Construction SIte/Picture1.png" alt="Portfolio 1"><div class="muted">High-Rise Apartments</div></div>
+            <div class="card"><img src="C:/Users/91707/Desktop/Construction SIte/Picture2.png" alt="Portfolio 2"><div class="muted">Infrastructure & Bridges</div></div>
+            <div class="card"><img src="C:/Users/91707/Desktop/Construction SIte/Picture3.png" alt="Portfolio 3"><div class="muted">Industrial & Commercial</div></div>
+          </div>
+        </div>
+
+        <!-- Partners -->
+        <div class="service-item" data-target="partnersDetails">Our Trusted Partners</div>
+        <div id="partnersDetails" class="service-details">
+          <strong>OUR TRUSTED PARTNERS :</strong>
+          <ul>
+            <li>M/S COLORTONE GARMENTS PVT.LTD</li>
+            <li>SHYAM METALIC & ENERGY LTD.</li>
+            <li>L C INFRA PROJECTS PVT LTD</li>
+            <li>BALASORE ALLOYS LIMITED</li>
+            <li>GTL INFRASTRUCTURE LIMITED</li>
+            <li>AMPIN ENERGY TRANSITION</li>
+            <li>AVEESHA PRECESSION ENGINEERING IND(P) LTD.</li>
+            <li>RENEW POWER ENERGY PVT.LTD.</li>
+            <li>MAITHAN ISPAT LIMITED</li>
+            <li>BALAJI ENGICON LIMITED</li>
+            <li>MINERAL EXPLORATION AND CONSULTANCY LIMITED</li>
+            <li>SAATVIK SOLAR INDUSTRIES PRIVATE LIMITED</li>
+            <li>JSW</li>
+            <li>IMFA</li>
+            <li>NHAI</li>
+            <li>TATA PROJECTS</li>
+            <li>AIRPORT AUTHORITY</li>
+            <li>GAYATRI AGENCY</li>
+            <li>AGARWAL TRADERS</li>
+            <li>TCR ENGINEERING</li>
+            <li>KALPA TARU</li>
+            <li>TCR ADVANCED ENGINEERING</li>
+          </ul>
+          <div style="margin-top:10px" class="grid">
+            <div class="card"><img src="C:/Users/91707/Desktop/Construction SIte/Picture4.png" alt="Partners"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAREERS -->
+    <section id="careers" class="tab-content" aria-labelledby="careers">
+      <h2>Careers</h2>
+      <div class="careers-list">
+        <p>Join Mohapatra Enterprises to be part of a dynamic team shaping the future of construction. We hire across surveying, lab testing, design, project management and field supervision.</p>
+        <p><strong>How to apply</strong>: Send your resume and cover letter to <a href="mailto:careers@mohapatraenterprises.com">careers@mohapatraenterprises.com</a></p>
+        <p class="muted">We review applications weekly and contact shortlisted candidates for interviews.</p>
+      </div>
+    </section>
+
+    <!-- LEADERS -->
+    <section id="leaders" class="tab-content" aria-labelledby="leaders">
+      <h2>Our Leaders</h2>
+      <div class="leaders">
+        <div class="leader-card">
+          <h3>Leader 1</h3>
+          <p class="muted">Chief Executive Officer — 20+ years in civil engineering and project delivery. Leads strategic partnerships and business development.</p>
+        </div>
+        <div class="leader-card">
+          <h3>Leader 2</h3>
+          <p class="muted">Head of Technical — Expert in surveying, geotechnical investigations and laboratory testing. Oversees quality and technical standards.</p>
+        </div>
+        <div class="leader-card">
+          <h3>Leader 3</h3>
+          <p class="muted">Head of Projects — Responsible for project management, site supervision and commissioning across infrastructure and industrial projects.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="tab-content" aria-labelledby="contact">
+      <h2>Contact Us</h2>
+      <p><strong>Phone:</strong> 7008903981</p>
+      <p><strong>Email:</strong> <a href="mailto:mohapatraenterprises2@gmail.com">mohapatraenterprises2@gmail.com</a></p>
+      <p><strong>Address:</strong> Flat No-103, Upasana Palace, Nandan Vihar, Patia, Bhubaneswar, Odisha</p>
+
+      <form id="contactForm" aria-label="Contact form">
+        <input type="text" id="name" name="name" placeholder="Your Name" required>
+        <input type="email" id="email" name="email" placeholder="Your Email" required>
+        <textarea id="message" name="message" rows="6" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <p id="formStatus" class="muted" style="margin-top:10px;display:none"></p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Mohapatra Enterprises — All rights reserved.
+  </footer>
+
+  <script>
+    // Tab switching logic
+    (function(){
+      const tabButtons = document.querySelectorAll('.tabs button');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function activateTab(name){
+        tabButtons.forEach(b=>{
+          const is = b.dataset.tab === name;
+          b.classList.toggle('active', is);
+          b.setAttribute('aria-selected', is ? 'true' : 'false');
+        });
+        tabContents.forEach(c=>{
+          c.classList.toggle('active', c.id === name);
+        });
+        // scroll to top of container for better UX
+        document.querySelector('.container').scrollIntoView({behavior:'smooth'});
+      }
+
+      tabButtons.forEach(btn=>{
+        btn.addEventListener('click', ()=> {
+          const target = btn.dataset.tab;
+          activateTab(target);
+        });
+      });
+
+      // Header nav links (top right)
+      document.getElementById('homeLink').addEventListener('click', e=>{ e.preventDefault(); activateTab('home'); });
+      document.getElementById('servicesLink').addEventListener('click', e=>{ e.preventDefault(); activateTab('services'); });
+      document.getElementById('careersLink').addEventListener('click', e=>{ e.preventDefault(); activateTab('careers'); });
+      document.getElementById('leadersLink').addEventListener('click', e=>{ e.preventDefault(); activateTab('leaders'); });
+      document.getElementById('contactLink').addEventListener('click', e=>{ e.preventDefault(); activateTab('contact'); });
+
+      // Get in touch button
+      document.getElementById('contactBtn').addEventListener('click', function(e){
+        e.preventDefault();
+        activateTab('contact');
+        // focus first input after a short delay
+        setTimeout(()=>{ const f = document.querySelector('#contact input'); if(f) f.focus(); }, 300);
+      });
+
+      // Toggle service details
+      window.toggleService = function(id){
+        const el = document.getElementById(id);
+        if(!el) return;
+        el.classList.toggle('open');
+        // scroll into view when opening
+        if(el.classList.contains('open')){
+          el.scrollIntoView({behavior:'smooth', block:'center'});
+        }
+      };
+
+      // Attach click handlers for service items (progressive enhancement)
+      document.querySelectorAll('.service-item').forEach(item=>{
+        item.addEventListener('click', ()=> {
+          const target = item.getAttribute('data-target');
+          toggleService(target);
+        });
+      });
+
+      // Contact form submit (simple client-side feedback)
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        // Basic validation already handled by required attributes
+        status.style.display = 'block';
+        status.textContent = 'Sending message...';
+        // Simulate send
+        setTimeout(()=>{
+          status.textContent = 'Thank you — your message has been received. We will contact you soon.';
+          form.reset();
+        }, 800);
+      });
+
+      // Ensure initial state: home active
+      activateTab('home');
+    })();
+  </script>
+</body>
+</html>
